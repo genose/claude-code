@@ -49,6 +49,34 @@ For more installation options, uninstall steps, and troubleshooting, see the [se
 
 This repository includes several Claude Code plugins that extend functionality with custom commands and agents. See the [plugins directory](./plugins/README.md) for detailed documentation on available plugins.
 
+## Troubleshooting
+
+### Running on non-AVX / non-AVX2 hardware
+
+Claude Code bundles a [Bun](https://bun.sh) runtime that requires AVX CPU instructions (Intel Sandy Bridge / AMD Bulldozer, ~2011, or newer). On older hardware or in virtualised environments where the hypervisor does not expose AVX to guests, the binary crashes with `Illegal instruction` or a segmentation fault.
+
+**Affected environments include:**
+- CPUs older than ~2011 (e.g. Intel Westmere/Nehalem, AMD pre-Bulldozer)
+- VMs where AVX is not passed through: Hyper-V (Windows default), VirtualBox, many KVM/OpenStack/Proxmox VPS providers, Docker on non-AVX hosts
+
+**Workaround — source build with esbuild:**
+
+A community-maintained source build replaces the Bun runtime with [esbuild](https://esbuild.github.io/) (a pure Go binary with no AVX requirement):
+
+```bash
+git clone https://github.com/genose/claude-code-source-build.git
+cd claude-code-source-build
+git checkout noavx_esbuild
+npm install
+node scripts/build-cli.mjs
+```
+
+See [genose/claude-code-source-build](https://github.com/genose/claude-code-source-build) for full instructions.
+
+**Tracked issues:** [#33153](https://github.com/anthropics/claude-code/issues/33153) · [#55520](https://github.com/anthropics/claude-code/issues/55520) · [#85571](https://github.com/anthropics/claude-code/issues/85571)
+
+> **For Anthropic:** Bun officially publishes `*-baseline` builds that do not require AVX. Bundling the baseline variant would resolve this for all affected users without any code changes.
+
 ## Reporting Bugs
 
 We welcome your feedback. Use the `/bug` command to report issues directly within Claude Code, or file a [GitHub issue](https://github.com/anthropics/claude-code/issues).
