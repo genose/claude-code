@@ -64,14 +64,14 @@ Claude Code bundles a [Bun](https://bun.sh) runtime that requires AVX CPU instru
 A community-maintained source build replaces the Bun runtime with [esbuild](https://esbuild.github.io/) (a pure Go binary with no AVX requirement):
 
 ```bash
-git clone https://github.com/genose/claude-code-source-build.git
-cd claude-code-source-build
+git clone https://github.com/genose/claude-code-source-build-community-edition-noAVX-foroldtimer.git
+cd claude-code-source-build-community-edition-noAVX-foroldtimer
 git checkout noavx_esbuild
 npm install
 node scripts/build-cli.mjs
 ```
 
-See [genose/claude-code-source-build](https://github.com/genose/claude-code-source-build) for full instructions.
+See [genose/claude-code-source-build-community-edition-noAVX-foroldtimer](https://github.com/genose/claude-code-source-build-community-edition-noAVX-foroldtimer) for full instructions.
 
 **Tracked issues:** [#33153](https://github.com/anthropics/claude-code/issues/33153) · [#55520](https://github.com/anthropics/claude-code/issues/55520) · [#85571](https://github.com/anthropics/claude-code/issues/85571)
 
